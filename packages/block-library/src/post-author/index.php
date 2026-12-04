@@ -55,12 +55,16 @@ function render_block_core_post_author( $attributes, $content, $block ) {
 
 	$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => implode( ' ', $classes ) ) );
 
+	// get_avatar() returns false when avatars are turned off, so skip the empty wrapper.
+	$show_avatar = ! empty( $attributes['showAvatar'] ) && $avatar;
+	$bio         = ! empty( $attributes['showBio'] ) ? get_the_author_meta( 'user_description', $author_id ) : '';
+
 	return sprintf( '<div %1$s>', $wrapper_attributes ) .
-	( ! empty( $attributes['showAvatar'] ) ? '<div class="wp-block-post-author__avatar">' . $avatar . '</div>' : '' ) .
+	( $show_avatar ? '<div class="wp-block-post-author__avatar">' . $avatar . '</div>' : '' ) .
 	'<div class="wp-block-post-author__content">' .
 	( ! empty( $byline ) ? '<p class="wp-block-post-author__byline">' . wp_kses_post( $byline ) . '</p>' : '' ) .
 	'<p class="wp-block-post-author__name">' . $author_name . '</p>' .
-	( ! empty( $attributes['showBio'] ) ? '<p class="wp-block-post-author__bio">' . get_the_author_meta( 'user_description', $author_id ) . '</p>' : '' ) .
+	( ! empty( $bio ) ? '<p class="wp-block-post-author__bio">' . $bio . '</p>' : '' ) .
 	'</div>' .
 	'</div>';
 }
